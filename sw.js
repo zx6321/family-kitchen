@@ -1,4 +1,4 @@
-const CORE_CACHE='family-kitchen-core-v3.10.1-sync-complete-state';
+const CORE_CACHE='family-kitchen-core-v4.0-local';
 const IMAGE_CACHE='family-kitchen-images-v1';
 const CORE=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil(
 
 self.addEventListener('activate',event=>event.waitUntil(
   caches.keys()
-    .then(keys=>Promise.all(keys.filter(key=>key!==CORE_CACHE&&key!==IMAGE_CACHE).map(key=>caches.delete(key))))
+    .then(keys=>Promise.all(keys.filter(key=>key.startsWith('family-kitchen-core-')&&key!==CORE_CACHE).map(key=>caches.delete(key))))
     .then(()=>self.clients.claim())
 ));
 
@@ -27,7 +27,7 @@ self.addEventListener('fetch',event=>{
       return response;
     });
     event.waitUntil(update.catch(()=>{}));
-    event.respondWith(caches.match('./index.html').then(cached=>cached||update));
+    event.respondWith(update.catch(()=>caches.match('./index.html')));
     return;
   }
 
