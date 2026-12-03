@@ -1,4 +1,4 @@
-const CORE_CACHE='family-kitchen-core-v4.0-local';
+const CORE_CACHE='family-kitchen-core-v4.1-local';
 const IMAGE_CACHE='family-kitchen-images-v1';
 const CORE=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 
